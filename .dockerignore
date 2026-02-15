@@ -1,0 +1,16 @@
+﻿__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+.git/
+setup_*.py
+rebuild_*.py
+build_*.py
+fix_*.py
+write_*.py
+test_*.py
+.gitignore
+render.yaml
+Dockerfile
+.dockerignore

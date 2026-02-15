@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAGI - AI銘柄分析システム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<link rel="stylesheet" href="/static/style.css?v=1771153300">
+</head>
+<body>
+<div id="app">
+  <header class="header">
+    <div class="header-brand"><h1 class="logo">MAGI</h1><span class="logo-sub">AI銘柄分析システム</span></div>
+    <div class="header-right">
+      <input type="text" id="search-input" class="search-input" placeholder="銘柄名・コードで絞り込み..." />
+      <span class="status-text" id="status-text">待機中</span>
+    </div>
+  </header>
+
+  <div id="view-categories" class="view active-view">
+    <div class="cat-section"><h2 class="cat-heading">🔥 注目テーマ</h2><p class="cat-desc">2025-2026年の人気投資テーマ（クリックでスキャン開始）</p><div class="cat-grid" id="theme-grid"></div></div>
+    <div class="cat-section"><h2 class="cat-heading">📊 セクター</h2><p class="cat-desc">業種別スキャン（クリックでスキャン開始）</p><div class="cat-grid" id="sector-grid"></div></div>
+  </div>
+
+  <div id="view-ranking" class="view" style="display:none">
+    <div class="ranking-header">
+      <button class="back-btn" onclick="showView('categories')">← カテゴリ選択に戻る</button>
+      <div class="section-bar"><h2 id="ranking-title">MAGIランキング</h2><span class="stock-count" id="stock-count"></span></div>
+    </div>
+    <div class="ranking-table-wrap">
+      <table class="ranking-table">
+        <thead><tr>
+          <th class="rank-col">#</th><th class="code-col">コード</th><th class="name-col">銘柄名</th>
+          <th class="sector-col">カテゴリ</th><th class="price-col">株価</th><th class="change-col">変動%</th>
+          <th class="score-col">MAGIスコア</th><th class="ai-col">MELCHIOR</th><th class="ai-col">BALTHASAR</th>
+          <th class="ai-col">CASPAR</th><th class="rsi-col">RSI</th><th class="vol-col">出来高倍率</th>
+          <th class="detail-col"></th>
+        </tr></thead>
+        <tbody id="ranking-body"><tr><td colspan="13" class="empty-msg">分析中...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="view-detail" class="view" style="display:none">
+    <button class="back-btn" onclick="showView('ranking')">← ランキングに戻る</button>
+    <div class="detail-header"><div class="detail-info"><h2 id="detail-name">---</h2>
+      <div class="detail-price-row"><span class="detail-price" id="detail-price">---</span><span class="detail-change" id="detail-change">---</span></div>
+    </div></div>
+    <h3 class="section-title">マルチタイムフレーム分析</h3>
+    <div class="charts-grid">
+      <div class="chart-panel"><div class="chart-label">5分足</div><div class="chart-box" id="chart-5m"></div></div>
+      <div class="chart-panel"><div class="chart-label">15分足</div><div class="chart-box" id="chart-15m"></div></div>
+      <div class="chart-panel"><div class="chart-label">日足</div><div class="chart-box" id="chart-1d"></div></div>
+      <div class="chart-panel"><div class="chart-label">週足</div><div class="chart-box" id="chart-1w"></div></div>
+    </div>
+    <h3 class="section-title">MAGI五位一体分析</h3>
+    <div class="ai-cards" id="ai-cards"></div>
+    <div class="judgment-section" id="judgment-section"></div>
+    <div class="seele-section" id="seele-section"></div>
+    <div class="fin-section-wrap" id="fin-section"></div>
+  </div>
+
+  <div class="loading-overlay" id="loading" style="display:none">
+    <div class="spinner"></div><p class="loading-msg" id="loading-msg">MAGI分析中...</p><p class="loading-sub" id="loading-sub"></p>
+  </div>
+</div>
+<script src="/static/js/app.js?v=1771153300"></script>
+</body></html>
